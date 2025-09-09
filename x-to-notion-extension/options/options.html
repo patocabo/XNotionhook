@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>X to Notion - Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="logo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+        </svg>
+        <h1>X to Notion Settings</h1>
+      </div>
+    </header>
+
+    <main class="main">
+      <div class="setup-steps">
+        <div class="step">
+          <div class="step-number">1</div>
+          <div class="step-content">
+            <h2>Create Notion Integration</h2>
+            <p>First, you need to create a Notion integration to get an API token.</p>
+            <ol>
+              <li>Go to <a href="https://www.notion.so/my-integrations" target="_blank">Notion Integrations</a></li>
+              <li>Click "New integration"</li>
+              <li>Give it a name like "X to Notion"</li>
+              <li>Select your workspace</li>
+              <li>Click "Submit"</li>
+              <li>Copy the "Internal Integration Token"</li>
+            </ol>
+            <div class="form-group">
+              <label for="notion-token">Notion Integration Token</label>
+              <input type="password" id="notion-token" placeholder="ntn_xxxxxxxxxxxxx or secret_xxxxxxxxxxxxx">
+              <small>Your token will be stored securely in Chrome's storage</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-number">2</div>
+          <div class="step-content">
+            <h2>Create or Select Database</h2>
+            <p>Create a new database or use an existing one to store your X posts. For new databases, you'll need to create a parent page in Notion first and share it with your integration.</p>
+            
+            <div class="database-options">
+              <button id="create-database-btn" class="btn secondary">Create New Database</button>
+              <button id="use-existing-btn" class="btn secondary">Use Existing Database</button>
+            </div>
+
+            <div id="create-database-form" class="database-form hidden">
+              <div class="form-group">
+                <label for="database-name">Database Name</label>
+                <input type="text" id="database-name" placeholder="X Posts" value="X Posts">
+              </div>
+              <div class="form-group">
+                <label for="parent-page">Parent Page URL (required)</label>
+                <input type="url" id="parent-page" placeholder="https://notion.so/your-page-id" required>
+                <small>Create a page in Notion, share it with your integration, then paste its URL here</small>
+              </div>
+              <button id="create-db-submit" class="btn primary">Create Database</button>
+            </div>
+
+            <div id="existing-database-form" class="database-form hidden">
+              <div class="form-group">
+                <label for="database-url">Database URL</label>
+                <input type="url" id="database-url" placeholder="https://notion.so/your-database-id">
+                <small>Copy the URL from your Notion database</small>
+              </div>
+              <button id="connect-db-submit" class="btn primary">Connect Database</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-number">3</div>
+          <div class="step-content">
+            <h2>Share Database with Integration</h2>
+            <p>Finally, you need to share your database with the integration.</p>
+            <ol>
+              <li>Open your database in Notion</li>
+              <li>Click the "Share" button (top right)</li>
+              <li>Click "Invite"</li>
+              <li>Search for your integration name</li>
+              <li>Select it and click "Invite"</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-number">4</div>
+          <div class="step-content">
+            <h2>AI Features (Optional)</h2>
+            <p>Enable AI-powered summarization and categorization using OpenAI's GPT-5 nano model.</p>
+            
+            <div class="form-group">
+              <label class="toggle-label">
+                <input type="checkbox" id="ai-enabled" checked>
+                <span class="toggle-switch"></span>
+                Enable AI Processing
+              </label>
+              <small>Automatically generate summaries and categories for your posts</small>
+            </div>
+
+            <div id="ai-settings" class="ai-settings">
+              <div class="form-group">
+                <label for="openai-token">OpenAI API Key</label>
+                <input type="password" id="openai-token" placeholder="sk-xxxxxxxxxxxxx">
+                <small>Get your API key from <a href="https://platform.openai.com/api-keys" target="_blank">OpenAI Platform</a></small>
+              </div>
+
+              <div class="form-group">
+                <label for="notion-categories">Categories from Notion Database</label>
+                <div class="category-sync-container">
+                  <button type="button" id="sync-categories-btn" class="btn secondary small">Sync from Notion</button>
+                  <span id="category-sync-status" class="category-sync-status"></span>
+                </div>
+                <div id="categories-display" class="categories-display">
+                  <small>Categories will be automatically fetched from your Notion database</small>
+                </div>
+                <small>Categories are managed directly in your Notion database. Add/edit the "Category" select field options in Notion.</small>
+              </div>
+
+              <div class="ai-features-info">
+                <h4>AI Features Include:</h4>
+                <ul>
+                  <li><strong>Smart Summaries:</strong> 2-3 sentence summaries of each post</li>
+                  <li><strong>Auto Categorization:</strong> Intelligent classification into your categories</li>
+                  <li><strong>Keyword Extraction:</strong> Key topics and hashtags identification</li>
+                  <li><strong>Sentiment Analysis:</strong> Positive, Negative, or Neutral sentiment</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="connection-status" class="status-section hidden">
+        <h2>Connection Status</h2>
+        <div class="status-card">
+          <div class="status-info">
+            <div class="status-indicator"></div>
+            <div class="status-details">
+              <span class="status-text">Disconnected</span>
+              <span class="status-description">Configure your settings above</span>
+            </div>
+          </div>
+          <button id="test-connection-btn" class="btn secondary small">Test Connection</button>
+        </div>
+
+        <div id="database-info" class="database-info hidden">
+          <h3>Connected Database</h3>
+          <div class="info-grid">
+            <div class="info-item">
+              <label>Name</label>
+              <span id="db-name">-</span>
+            </div>
+            <div class="info-item">
+              <label>ID</label>
+              <span id="db-id">-</span>
+            </div>
+            <div class="info-item">
+              <label>Properties</label>
+              <span id="db-properties">-</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions-section">
+        <button id="save-settings-btn" class="btn primary">Save Settings</button>
+        <button id="clear-settings-btn" class="btn danger">Clear All Settings</button>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-links">
+        <a href="https://github.com/yourusername/x-to-notion-extension#readme" target="_blank">Documentation</a>
+        <a href="https://github.com/yourusername/x-to-notion-extension/issues" target="_blank">Report Issue</a>
+        <a href="https://www.notion.so/help" target="_blank">Notion Help</a>
+      </div>
+    </footer>
+  </div>
+
+  <div id="loading-overlay" class="loading-overlay hidden">
+    <div class="loader"></div>
+    <p id="loading-text">Processing...</p>
+  </div>
+
+  <div id="notification" class="notification hidden">
+    <div class="notification-content">
+      <span class="notification-text"></span>
+      <button class="notification-close">&times;</button>
+    </div>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

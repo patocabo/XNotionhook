@@ -1,0 +1,37 @@
+{
+  "name": "x-to-notion-extension",
+  "version": "1.0.0",
+  "description": "Chrome extension to save X/Twitter posts to Notion with AI summarization",
+  "main": "index.js",
+  "scripts": {
+    "build": "webpack --mode=production",
+    "dev": "webpack --mode=development --watch",
+    "clean": "rm -rf x-to-notion-extension/dist"
+  },
+  "dependencies": {
+    "openai": "^4.69.4"
+  },
+  "devDependencies": {
+    "webpack": "^5.90.0",
+    "webpack-cli": "^5.1.4",
+    "dotenv-webpack": "^8.0.1",
+    "stream-browserify": "^3.0.0",
+    "util": "^0.12.5",
+    "buffer": "^6.0.3",
+    "process": "^0.11.10",
+    "path-browserify": "^1.0.1",
+    "crypto-browserify": "^3.12.0",
+    "url": "^0.11.0",
+    "querystring-es3": "^0.2.1"
+  },
+  "keywords": [
+    "chrome-extension",
+    "notion",
+    "twitter",
+    "x",
+    "openai",
+    "gpt-5"
+  ],
+  "author": "Patricio",
+  "license": "MIT"
+}
