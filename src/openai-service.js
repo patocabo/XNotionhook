@@ -73,7 +73,7 @@ class OpenAIService {
 
     try {
       const response = await this.callOpenAI({
-        model: "gpt-5-nano",
+        model: "gpt-5-mini",
         input: `Summarize this social media post in 2-3 concise sentences. Focus on the main point or message:\n\n"${text}"`,
         reasoning: { effort: "minimal" },
         text: { verbosity: "low" }
@@ -91,7 +91,7 @@ class OpenAIService {
       const categoriesList = categories.join(', ');
       
       const response = await this.callOpenAI({
-        model: "gpt-5-nano",
+        model: "gpt-5-mini",
         input: `Classify this social media post into exactly ONE category from this list: ${categoriesList}
 
 Post: "${text}"
@@ -126,7 +126,7 @@ Respond with only the category name, nothing else.`,
   async extractKeywords(text) {
     try {
       const response = await this.callOpenAI({
-        model: "gpt-5-nano",
+        model: "gpt-5-mini",
         input: `Extract 3-5 key topics or keywords from this social media post. Return only the keywords separated by commas:
 
 "${text}"`,
@@ -153,7 +153,7 @@ Respond with only the category name, nothing else.`,
   async analyzeSentiment(text) {
     try {
       const response = await this.callOpenAI({
-        model: "gpt-5-nano",
+        model: "gpt-5-mini",
         input: `Analyze the sentiment of this social media post. Respond with exactly one word: "Positive", "Negative", or "Neutral":
 
 "${text}"`,

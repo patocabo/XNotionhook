@@ -90,7 +90,7 @@ class OpenAIService {
     try {
       const response = await this.callOpenAI({
         model: "gpt-5-nano",
-        input: `Summarize this social media post in 2-3 concise sentences. Focus on the main point or message:\n\n"${text}"`,
+        input: `Summarize the MAIN POINT of this post in 1-2 sentences. Focus on key facts, metrics, or the central message:\n\n"${text}"`,
         reasoning: { effort: "minimal" },
         text: { verbosity: "low" }
       });
@@ -108,9 +108,19 @@ class OpenAIService {
       
       const response = await this.callOpenAI({
         model: "gpt-5-nano",
-        input: `Classify this social media post into exactly ONE category from this list: ${categoriesList}
+        input: `Analyze this post and pick the MOST RELEVANT category from: ${categoriesList}
 
 Post: "${text}"
+
+Think about:
+- Is it about technology, startups, or software? → Technology
+- Is it about business metrics, revenue, or growth? → Business
+- Is it about AI, machine learning, or automation? → Technology
+- Is it about products, directories, or SaaS? → Business or Technology
+- Is it news or announcements? → News
+- Is it personal thoughts or experiences? → Personal
+
+DO NOT default to "Other" unless the post truly doesn't fit ANY category.
 
 Respond with only the category name, nothing else.`,
         reasoning: { effort: "minimal" },
@@ -195,30 +205,49 @@ Respond with only the category name, nothing else.`,
       return null;
     }
 
+    console.log('[OpenAI] Generating title for post:', text.substring(0, 100) + '...');
+
     try {
       const response = await this.callOpenAI({
         model: "gpt-5-nano",
-        input: `Create a concise 3-5 word title for this social media post that captures its main topic. Be specific and descriptive, avoid generic words:
+        input: `Analyze this social media post and create a SHORT title (3-7 words) that captures the MAIN POINT.
 
-"${text}"
+Post: "${text}"
 
-Examples:
-- "Just launched our new AI product!" → "AI Product Launch"
-- "Working from coffee shop today" → "Coffee Shop Work"
-- "Breaking: Apple announces iPhone" → "Apple iPhone Announcement"
+IMPORTANT: Focus on the PRIMARY message, not side details. What is the post REALLY about?
 
-Respond with only the title, nothing else.`,
+Look for:
+- Key metrics (revenue, costs, growth)
+- Main achievements or announcements
+- Core questions or problems
+- Central topic being discussed
+
+Examples of GOOD titles:
+- Post: "Our directory gets 295k visitors and makes $35k/month with $425 in costs" → "$35k Monthly Revenue Directory"
+- Post: "Launched my new AI tool after 6 months of work" → "Launched New AI Tool"
+- Post: "Why is everyone switching from React to Vue?" → "React to Vue Migration Trend"
+- Post: "Company X just raised $50M Series B at $500M valuation" → "Company X Raises $50M"
+
+Respond with ONLY the title, nothing else.`,
         reasoning: { effort: "minimal" },
         text: { verbosity: "low" }
       });
 
       const title = response.output_text.trim();
+      console.log('[OpenAI] Generated title:', title);
       
-      // Validate the title is reasonable (3-50 characters, not too generic)
-      if (title && title.length >= 3 && title.length <= 50 && !title.toLowerCase().includes('post')) {
-        return title;
+      // More lenient validation - allow longer, more descriptive titles
+      if (title && title.length >= 3 && title.length <= 100) {
+        // Clean up the title
+        const cleanTitle = title
+          .replace(/^["']|["']$/g, '') // Remove quotes
+          .replace(/\.$/, ''); // Remove trailing period
+        
+        console.log('[OpenAI] Final title:', cleanTitle);
+        return cleanTitle;
       }
       
+      console.log('[OpenAI] Title validation failed, returning null');
       return null;
     } catch (error) {
       console.error('Error generating smart title:', error);

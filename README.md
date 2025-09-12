@@ -31,6 +31,8 @@ git clone https://github.com/yourusername/NotionHook.git
 cd NotionHook
 ```
 
+**Note:** No build process or npm install required! The extension is ready to use immediately.
+
 ### Step 2: Load the Extension in Chrome
 
 1. Open Chrome and navigate to `chrome://extensions/`
@@ -144,12 +146,20 @@ NotionHook/
 └── README.md
 ```
 
+### No Build Required!
+
+This extension is **completely self-contained**:
+- ✅ **No npm install needed** - All code is vanilla JavaScript
+- ✅ **No build process** - Works directly in Chrome
+- ✅ **No webpack/bundling** - OpenAI integration is built-in
+- ✅ **Ready to use** - Just load in Chrome and go!
+
 ### Key Features Implementation
 
-- **No build process required** - Pure JavaScript, ready to use
 - **Direct API integration** - Uses Notion and OpenAI APIs directly
 - **Smart caching** - Reduces API calls and improves performance
 - **Error resilience** - Graceful degradation when services fail
+- **Vanilla JavaScript** - No framework dependencies
 
 ## 🐛 Troubleshooting
 

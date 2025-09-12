@@ -371,7 +371,6 @@ class OptionsManager {
     const token = document.getElementById('notion-token').value.trim();
     const openaiToken = document.getElementById('openai-token').value.trim();
     const aiEnabled = document.getElementById('ai-enabled').checked;
-    const customCategoriesText = document.getElementById('custom-categories').value.trim();
 
     if (!token) {
       this.showNotification('Please enter a Notion integration token', 'error');
@@ -397,18 +396,6 @@ class OptionsManager {
 
       if (openaiToken) {
         settings.openaiApiKey = openaiToken;
-      }
-
-      if (customCategoriesText) {
-        // Parse custom categories
-        const customCategories = customCategoriesText
-          .split(',')
-          .map(cat => cat.trim())
-          .filter(cat => cat.length > 0);
-        
-        if (customCategories.length > 0) {
-          settings.customCategories = customCategories;
-        }
       }
 
       await chrome.storage.sync.set(settings);
